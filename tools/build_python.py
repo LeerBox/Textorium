@@ -65,7 +65,7 @@ def strip_module(name: str, src: str) -> str:
 
 
 def top_level_names(src: str) -> set[str]:
-    tree = ast.parse(src)
+    tree = ast.parse(src, feature_version=(3, 10))
     names = set()
     for node in tree.body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -126,7 +126,7 @@ if __name__ == "__main__":
     # the app module ends with its own __main__ guard; remove it (the footer dispatches GUI vs CLI)
     body = body.replace('\nif __name__ == "__main__":\n    main()\n', "\n")
     code = header + body + footer
-    ast.parse(code)  # syntax check
+    ast.parse(code, feature_version=(3, 10))  # syntax check
     OUT.write_text(code, encoding="utf-8", newline="\n")
     print(f"wrote {OUT.name}: {len(code.encode('utf-8')):,} bytes, {len(seen)} top-level names")
 

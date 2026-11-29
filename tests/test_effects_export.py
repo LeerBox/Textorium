@@ -149,7 +149,7 @@ class TestExports(unittest.TestCase):
             open(src, "w", encoding="utf-8").write(ex.to_code(self.a, lang))
             binp = os.path.join(d, f"a_{lang}.exe")
             subprocess.run([exe, src, "-o", binp], check=True)
-            self.assertEqual(subprocess.run([binp], capture_output=True).stdout.decode("utf-8"), expected)
+            self.assertEqual(subprocess.run([binp], capture_output=True).stdout.decode("utf-8").replace("\r\n", "\n"), expected)
         pwsh = shutil.which("pwsh") or shutil.which("powershell")
         if pwsh:
             p = os.path.join(d, "a.ps1")
