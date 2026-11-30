@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.0.1 — Build and CI fixes (2026-11-30)
+
+### Fixed
+* Python 3.10/3.11: removed backslashes inside f-string expressions in `export.py` (SVG glow and JavaScript
+  code export), which made the desktop edition fail to start on Python versions before 3.12.
+* Windows: C/C++ export tests now normalise CRLF output from MinGW `gcc`/`g++`.
+
+### Changed
+* GitHub Actions updated to current major versions; release re-runs also refresh the release notes.
+* Dependabot keeps Python 3.10-compatible lower bounds for pip dependencies.
+
 ## 3.0.0 — Image-to-Art and Animation-to-Art Studios (2026-11-25)
 
 ### Added
