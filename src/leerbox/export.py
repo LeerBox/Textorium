@@ -232,7 +232,8 @@ def to_svg(art: Art, s: ExportSettings | None = None) -> str:
             if bgc is not None:
                 out.append(f'<rect x="{pad + x0 * cw:.2f}" y="{pad + y * ch:.2f}" width="{len(text) * cw + 0.5:.2f}" '
                            f'height="{ch + 0.5:.2f}" fill="{rgb_to_hex(bgc)}"/>')
-    out.append(f'<g{" filter=\"url(#glow)\"" if glow else ""} fill="{html.escape(s.foreground)}">')
+    glow_attr = ' filter="url(#glow)"' if glow else ""
+    out.append(f'<g{glow_attr} fill="{html.escape(s.foreground)}">')
     base = fs * 0.8 + (ch - fs) / 2
     for y in range(art.height):  # block elements and sextants are exact rectangles (no font gaps)
         for x in range(art.width):
@@ -306,7 +307,9 @@ def to_code(art: Art, lang: str, var: str = "ART", ansi: str | None = None) -> s
         body = "\n".join(f'    "{_esc_c_like(ln)}\\n"' for ln in lines)
         return f"{var} = (\n{body}\n)\nprint({var}, end=\"\")\n"
     if lang == "javascript":
-        body = ",\n".join(f'  "{_esc_c_like(ln).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")}"' for ln in lines)
+        def js_esc(s: str) -> str:
+            return _esc_c_like(s).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+        body = ",\n".join(f'  "{js_esc(ln)}"' for ln in lines)
         return f"const {var.lower()} = [\n{body}\n].join(\"\\n\");\nconsole.log({var.lower()});\n"
     if lang in ("c", "cpp"):
         body = "\n".join(f'    "{_esc_c_like(ln, non_ascii="octal")}\\n"' for ln in lines)
